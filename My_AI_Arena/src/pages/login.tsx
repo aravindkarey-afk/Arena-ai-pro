@@ -33,13 +33,13 @@ export default function LoginPage() {
 
   return (
     <>
-      <Helmet><title>Sign In — AI Arena Pro</title><meta name="description" content="Sign in to AI Arena Pro and chat with GPT-4o, Claude, Gemini and 17 AI models." /></Helmet>
+      <Helmet><title>Sign In — Arena AI</title><meta name="description" content="Sign in to Arena AI and chat with GPT-4o, Claude, Gemini and 17 AI models." /></Helmet>
       <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
           <div className="text-center mb-8">
             <Link to="/" className="inline-flex items-center gap-2 mb-6">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center"><Zap className="w-5 h-5 text-white" /></div>
-              <span className="font-bold text-xl text-foreground">AI Arena Pro</span>
+              <span className="font-bold text-xl text-foreground">Arena AI</span>
             </Link>
             <h1 className="text-2xl font-bold text-foreground">{loginContent.hero.title}</h1>
             <p className="text-[hsl(var(--text-muted))] mt-1">{loginContent.hero.subtitle}</p>

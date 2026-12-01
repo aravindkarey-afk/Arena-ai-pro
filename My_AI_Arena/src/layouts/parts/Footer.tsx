@@ -31,7 +31,7 @@ export default function Footer() {
           <div>
             <Link to="/" className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center"><Zap className="w-4 h-4 text-white" /></div>
-              <span className="font-bold text-foreground">AI Arena Pro</span>
+              <span className="font-bold text-foreground">Arena AI</span>
             </Link>
             <p className="text-sm text-[hsl(var(--text-muted))] leading-relaxed">The ultimate AI platform. Chat with GPT-4o, Claude, Gemini and more.</p>
             <div className="flex items-center gap-3 mt-4">
@@ -58,7 +58,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="border-t border-[hsl(var(--border-subtle))] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-[hsl(var(--text-faint))]">© {new Date().getFullYear()} AI Arena Pro. All rights reserved.</p>
+          <p className="text-xs text-[hsl(var(--text-faint))]">© {new Date().getFullYear()} Arena AI. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link to="/setup" className="text-xs text-[hsl(var(--text-faint))] hover:text-foreground transition-colors">Setup</Link>
             <Link to="/admin" className="text-xs text-[hsl(var(--text-faint))] hover:text-foreground transition-colors">Admin</Link>

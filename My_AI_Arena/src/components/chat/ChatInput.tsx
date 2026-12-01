@@ -38,7 +38,9 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled }: Pro
   };
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const picked = Array.from(e.target.files ?? []);
+    const picked = Array.from(e.target.files ?? []).filter(file =>
+      /\.(txt|md|csv|json)$/i.test(file.name)
+    );
     setFiles(prev => [...prev, ...picked].slice(0, 5));
     e.target.value = '';
   };
@@ -75,7 +77,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled }: Pro
         >
           <Paperclip className="w-4 h-4" />
         </button>
-        <input ref={fileRef} type="file" multiple accept="image/*,.pdf,.txt,.md,.csv,.json" className="hidden" onChange={handleFile} />
+        <input ref={fileRef} type="file" multiple accept=".txt,.md,.csv,.json,text/plain,text/markdown,text/csv,application/json" className="hidden" onChange={handleFile} />
 
         {/* Textarea */}
         <textarea
@@ -83,7 +85,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled }: Pro
           value={value}
           onChange={e => { setValue(e.target.value); autoResize(); }}
           onKeyDown={handleKey}
-          placeholder="Message My AI Arena... (Shift+Enter for new line)"
+          placeholder="Message Arena AI... (Shift+Enter for new line)"
           rows={1}
           disabled={disabled}
           className="flex-1 bg-transparent text-sm text-foreground placeholder:text-[hsl(var(--text-faint))] resize-none outline-none leading-relaxed min-h-[24px] max-h-[200px] disabled:opacity-50"
@@ -112,7 +114,7 @@ export default function ChatInput({ onSend, isStreaming, onStop, disabled }: Pro
         )}
       </div>
       <p className="text-center text-[10px] text-[hsl(var(--text-faint))] mt-2">
-        AI can make mistakes. Verify important information.
+        Text attachments only (TXT, MD, CSV, JSON; 12 KB max each). AI can make mistakes — verify important information.
       </p>
     </div>
   );

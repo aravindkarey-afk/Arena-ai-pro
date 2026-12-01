@@ -94,7 +94,7 @@ export default function ComparePage() {
 
   return (
     <>
-      <Helmet><title>Model Comparison — AI Arena Pro</title><meta name="description" content="Compare AI model responses side by side. Test GPT-4o, Claude, Gemini and more simultaneously." /></Helmet>
+      <Helmet><title>Model Comparison — Arena AI</title><meta name="description" content="Compare AI model responses side by side. Test GPT-4o, Claude, Gemini and more simultaneously." /></Helmet>
       <main className="min-h-screen bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}

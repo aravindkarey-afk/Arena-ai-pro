@@ -100,7 +100,7 @@ export default function ToolsPage() {
 
   return (
     <>
-      <Helmet><title>{activeTool.name} — AI Arena Pro</title><meta name="description" content="AI-powered tools: text generator, code assistant, writing helper, translator, summarizer and research assistant." /></Helmet>
+      <Helmet><title>{activeTool.name} — Arena AI</title><meta name="description" content="AI-powered tools: text generator, code assistant, writing helper, translator, summarizer and research assistant." /></Helmet>
       <main className="min-h-screen bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">

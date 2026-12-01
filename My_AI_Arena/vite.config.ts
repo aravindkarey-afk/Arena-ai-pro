@@ -298,7 +298,7 @@ function ssrDevPlugin(): Plugin {
   };
 }
 
-const allowedHosts: string[] = [];
+const allowedHosts: string[] = [".e2b.app"];
 const corsOrigins: string[] = [];
 
 if (process.env.FRONTEND_DOMAIN) {

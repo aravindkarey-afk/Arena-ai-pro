@@ -24,7 +24,7 @@ function buildMigrationSQL(): string {
   const NL = String.fromCharCode(10);
   const q = String.fromCharCode(39);
   const lines = [
-    '-- AI Arena Pro Database Migration',
+    '-- Arena AI Database Migration',
     '-- Run this in your Supabase SQL Editor',
     '',
     'create table if not exists profiles (',
@@ -108,7 +108,7 @@ export default function SetupPage() {
 
   return (
     <>
-      <Helmet><title>Setup & Credentials — AI Arena Pro</title><meta name="description" content="Configure API keys and credentials for AI Arena Pro. Set up Supabase, Google OAuth, and AI providers." /></Helmet>
+      <Helmet><title>Setup & Credentials — Arena AI</title><meta name="description" content="Configure API keys and credentials for Arena AI. Set up Supabase, Google OAuth, and AI providers." /></Helmet>
       <main className="min-h-screen bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}

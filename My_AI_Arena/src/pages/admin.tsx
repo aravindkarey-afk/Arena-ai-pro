@@ -51,7 +51,7 @@ export default function AdminPage() {
 
   return (
     <>
-      <Helmet><title>Admin Dashboard — AI Arena Pro</title><meta name="description" content="AI Arena Pro admin panel. Manage users, monitor usage, and configure platform settings." /></Helmet>
+      <Helmet><title>Admin Dashboard — Arena AI</title><meta name="description" content="Arena AI admin panel. Manage users, monitor usage, and configure platform settings." /></Helmet>
       <main className="min-h-screen bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center gap-3 mb-8">

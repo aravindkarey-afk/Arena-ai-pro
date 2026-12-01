@@ -24,11 +24,31 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     headers,
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: 'Request failed' })) as { error: string };
-    throw new Error(err.error ?? 'Request failed');
+  const contentType = res.headers.get('content-type') ?? '';
+  const raw = await res.text();
+  let payload: unknown;
+  try {
+    payload = raw ? JSON.parse(raw) : null;
+  } catch {
+    payload = null;
   }
-  return res.json() as Promise<T>;
+
+  if (!res.ok) {
+    const apiError = payload && typeof payload === 'object' && 'error' in payload
+      ? String((payload as { error: unknown }).error)
+      : null;
+    if (apiError) throw new Error(apiError);
+    if (contentType.includes('text/html')) {
+      throw new Error(`API endpoint returned HTML (HTTP ${res.status}). Check the Vercel API deployment.`);
+    }
+    throw new Error(`Request failed (HTTP ${res.status}).`);
+  }
+  if (payload === null) {
+    throw new Error(contentType.includes('text/html')
+      ? 'The server returned a web page instead of API data. Check the Vercel API deployment.'
+      : 'The server returned an invalid API response.');
+  }
+  return payload as T;
 }
 
 export interface UserProfile { id: string; name: string; email: string; role: string; bio?: string; avatar_url?: string; created_at: string; is_banned?: boolean; }
@@ -45,6 +65,7 @@ export const api = {
     logout: () => request<{ message: string }>('POST', '/auth/logout'),
     me: () => request<{ user: { id: string; email: string; role: string }; profile: UserProfile }>('GET', '/auth/me'),
     resetPassword: (email: string) => request<{ message: string }>('POST', '/auth/reset-password', { email }),
+    updatePassword: (password: string) => request<{ message: string }>('POST', '/auth/update-password', { password }),
     googleUrl: () => request<{ url: string }>('GET', '/auth/google'),
   },
   profile: {

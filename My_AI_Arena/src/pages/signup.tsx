@@ -37,13 +37,13 @@ export default function SignupPage() {
 
   return (
     <>
-      <Helmet><title>Sign Up — AI Arena Pro</title><meta name="description" content="Create your free AI Arena Pro account and start chatting with the world's best AI models." /></Helmet>
+      <Helmet><title>Sign Up — Arena AI</title><meta name="description" content="Create your free Arena AI account and start chatting with the world's best AI models." /></Helmet>
       <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
           <div className="text-center mb-8">
             <Link to="/" className="inline-flex items-center gap-2 mb-6">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center"><Zap className="w-5 h-5 text-white" /></div>
-              <span className="font-bold text-xl text-foreground">AI Arena Pro</span>
+              <span className="font-bold text-xl text-foreground">Arena AI</span>
             </Link>
             <h1 className="text-2xl font-bold text-foreground">{signup.hero.title}</h1>
             <p className="text-[hsl(var(--text-muted))] mt-1">{signup.hero.subtitle}</p>

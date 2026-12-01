@@ -43,7 +43,7 @@ export default function Header() {
           {/* Logo */}
           <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2 shrink-0">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center"><Zap className="w-4 h-4 text-white" /></div>
-            <span className="font-bold text-lg text-foreground tracking-tight">AI <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Arena</span> Pro</span>
+            <span className="font-bold text-lg text-foreground tracking-tight"><span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Arena</span> AI</span>
           </Link>
 
           {/* Desktop nav */}

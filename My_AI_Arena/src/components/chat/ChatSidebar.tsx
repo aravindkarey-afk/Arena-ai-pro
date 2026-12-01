@@ -49,7 +49,7 @@ export default function ChatSidebar() {
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
               <Zap className="w-3.5 h-3.5 text-white" />
             </div>
-            <span className="font-bold text-sm text-foreground">My AI Arena</span>
+            <span className="font-bold text-sm text-foreground">Arena AI</span>
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}

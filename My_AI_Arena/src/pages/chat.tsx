@@ -40,10 +40,23 @@ export default function ChatPage() {
     if (!activeChatId) newChat();
   }, [activeChatId, newChat]);
 
-  const sendMessage = useCallback(async (content: string) => {
-    if (!content.trim() || isStreaming) return;
+  const sendMessage = useCallback(async (content: string, files: File[] = []) => {
+    if ((!content.trim() && files.length === 0) || isStreaming) return;
 
-    const chatId = addUserMessage(content);
+    // Text files are included as clearly delimited context. Binary formats are
+    // intentionally not accepted until server-side parsers are configured.
+    let requestContent = content.trim();
+    for (const file of files) {
+      if (file.size > 12 * 1024) {
+        requestContent += `\n\n[${file.name} skipped: text attachments must be 12 KB or smaller.]`;
+        continue;
+      }
+      const text = await file.text();
+      requestContent += `\n\n--- Attached file: ${file.name} ---\n${text}\n--- End of ${file.name} ---`;
+    }
+    if (!requestContent.trim()) return;
+
+    const chatId = addUserMessage(requestContent);
     const model = selectedModel;
     const msgId = startAssistantMessage(chatId, model);
     setStreaming(true);
@@ -118,8 +131,8 @@ export default function ChatPage() {
   return (
     <>
       <Helmet>
-        <title>Chat — My AI Arena</title>
-        <meta name="description" content="Chat with GPT-4o, Claude, Gemini and more AI models on My AI Arena." />
+        <title>Chat — Arena AI</title>
+        <meta name="description" content="Chat with GPT-4o, Claude, Gemini and more AI models on Arena AI." />
         <meta name="robots" content="noindex" />
       </Helmet>
 

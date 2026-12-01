@@ -48,7 +48,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <Helmet><title>Dashboard — AI Arena Pro</title><meta name="description" content="Your AI Arena Pro dashboard. Access chat, model comparison, AI tools, and usage statistics." /></Helmet>
+      <Helmet><title>Dashboard — Arena AI</title><meta name="description" content="Your Arena AI dashboard. Access chat, model comparison, AI tools, and usage statistics." /></Helmet>
       <main className="min-h-screen bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
