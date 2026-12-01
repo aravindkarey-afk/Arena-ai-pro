@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "title": "Create your account",
+    "subtitle": "Start chatting with the world's best AI models"
+  },
+  "form": {
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "Min 8 characters",
+    "submitButton": "Create Account",
+    "googleButton": "Continue with Google",
+    "loginPrompt": "Already have an account?",
+    "loginLink": "Sign in"
+  },
+  "success": {
+    "title": "Check your email",
+    "message": "We sent a verification link to your email. Click it to activate your account.",
+    "backLink": "Back to login"
+  }
+}

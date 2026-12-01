@@ -1,0 +1,18 @@
+{
+  "hero": {
+    "greeting": "Welcome back",
+    "subtitle": "Your AI command center"
+  },
+  "stats": {
+    "totalChats": "Total Chats",
+    "messages": "Messages",
+    "modelsUsed": "Models Used",
+    "activeModels": "Active Models"
+  },
+  "sections": {
+    "quickActions": "Quick Actions",
+    "recentChats": "Recent Conversations",
+    "popularModels": "Popular Models",
+    "aiTools": "AI Tools"
+  }
+}
