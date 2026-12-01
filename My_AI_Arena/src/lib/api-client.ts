@@ -65,6 +65,7 @@ export const api = {
     logout: () => request<{ message: string }>('POST', '/auth/logout'),
     me: () => request<{ user: { id: string; email: string; role: string }; profile: UserProfile }>('GET', '/auth/me'),
     resetPassword: (email: string) => request<{ message: string }>('POST', '/auth/reset-password', { email }),
+    updatePassword: (password: string) => request<{ message: string }>('POST', '/auth/update-password', { password }),
     googleUrl: () => request<{ url: string }>('GET', '/auth/google'),
   },
   profile: {
