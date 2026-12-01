@@ -40,8 +40,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <Website>
       <Helmet>
-        <title>My AI Arena</title>
-        <meta name="description" content="My AI Arena" />
+        <title>Arena AI</title>
+        <meta name="description" content="Arena AI" />
       </Helmet>
       <HomepageSameAsJsonLd />
       <ScrollRestoration />

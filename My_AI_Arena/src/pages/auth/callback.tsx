@@ -15,10 +15,10 @@ export default function AuthCallbackPage() {
   }, [navigate]);
   return (
     <>
-      <Helmet><title>Signing in — AI Arena Pro</title><meta name="description" content="Completing sign in to AI Arena Pro." /><meta name="robots" content="noindex" /></Helmet>
+      <Helmet><title>Signing in — Arena AI</title><meta name="description" content="Completing sign in to Arena AI." /><meta name="robots" content="noindex" /></Helmet>
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <h1 className="sr-only">Signing in to AI Arena Pro</h1>
+          <h1 className="sr-only">Signing in to Arena AI</h1>
           <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-3" />
           <p className="text-[hsl(var(--text-muted))] text-sm">Signing you in...</p>
         </div>

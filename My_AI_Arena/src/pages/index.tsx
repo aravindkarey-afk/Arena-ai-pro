@@ -98,9 +98,9 @@ export default function HomePage() {
   return (
     <>
       <Helmet>
-        <title>My AI Arena — The Ultimate AI Chat & Model Comparison Platform</title>
+        <title>Arena AI — The Ultimate AI Chat & Model Comparison Platform</title>
         <meta name="description" content="Chat with GPT-4o, Claude, Gemini, and 10+ AI models. Compare responses side by side. Access AI tools for text, images, code, and research. Start free." />
-        <meta property="og:title" content="My AI Arena — The Ultimate AI Platform" />
+        <meta property="og:title" content="Arena AI — The Ultimate AI Platform" />
         <meta property="og:description" content="Chat, compare, and build with the world's best AI models in one premium platform." />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />

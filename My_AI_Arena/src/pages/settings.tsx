@@ -41,7 +41,7 @@ export default function SettingsPage() {
 
   return (
     <>
-      <Helmet><title>Settings — AI Arena Pro</title><meta name="description" content="Manage your AI Arena Pro account settings, profile, security, and preferences." /></Helmet>
+      <Helmet><title>Settings — Arena AI</title><meta name="description" content="Manage your Arena AI account settings, profile, security, and preferences." /></Helmet>
       <main className="min-h-screen bg-background">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8"><h1 className="text-3xl font-bold text-foreground">Settings</h1><p className="text-[hsl(var(--text-muted))] mt-1">Manage your account and preferences</p></div>
