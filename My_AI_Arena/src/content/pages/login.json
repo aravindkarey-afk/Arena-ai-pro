@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "title": "Welcome back",
+    "subtitle": "Sign in to your AI Arena Pro account"
+  },
+  "form": {
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "Your password",
+    "forgotPassword": "Forgot password?",
+    "submitButton": "Sign In",
+    "googleButton": "Continue with Google",
+    "signupPrompt": "Don't have an account?",
+    "signupLink": "Sign up"
+  }
+}

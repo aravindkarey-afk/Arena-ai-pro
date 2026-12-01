@@ -1,0 +1,103 @@
+{
+  "hero": {
+    "badge": "10+ AI Models. One Platform.",
+    "headline1": "The Ultimate",
+    "headline2": "AI Arena",
+    "subheadline": "Chat with GPT-4o, Claude, Gemini, and more. Compare responses side by side. Build with AI tools — all in one premium platform.",
+    "ctaPrimary": "Start for Free",
+    "ctaSecondary": "Compare Models"
+  },
+  "modelStrip": {
+    "label": "Powered by the world's best AI models"
+  },
+  "features": {
+    "eyebrow": "Features",
+    "headline": "Everything you need",
+    "chatCard": {
+      "title": "Chat with any AI",
+      "desc": "Seamlessly switch between GPT-4o, Claude, Gemini, and more in a single unified interface. Full conversation history, file uploads, and more."
+    },
+    "compareCard": {
+      "title": "Compare side by side",
+      "desc": "Send one prompt to multiple models and see responses in parallel columns."
+    },
+    "smallCards": [
+      {
+        "id": "models",
+        "title": "10+ AI Models",
+        "desc": "Access every major model from one platform."
+      },
+      {
+        "id": "tools",
+        "title": "AI Tools Suite",
+        "desc": "Text, image, code, and research tools built in."
+      },
+      {
+        "id": "history",
+        "title": "Save History",
+        "desc": "All your chats saved and searchable."
+      },
+      {
+        "id": "mobile",
+        "title": "Mobile Ready",
+        "desc": "Full experience on any device."
+      }
+    ]
+  },
+  "tools": {
+    "eyebrow": "AI Tools",
+    "headline1": "Powerful tools,",
+    "headline2": "zero setup",
+    "items": [
+      {
+        "id": "text",
+        "label": "Text Generator",
+        "desc": "Create compelling content at scale"
+      },
+      {
+        "id": "image",
+        "label": "Image Generator",
+        "desc": "Generate stunning visuals with AI"
+      },
+      {
+        "id": "code",
+        "label": "Coding Assistant",
+        "desc": "Write, debug, and review code"
+      },
+      {
+        "id": "web",
+        "label": "Website Builder",
+        "desc": "Build sites with AI assistance"
+      },
+      {
+        "id": "research",
+        "label": "Research Assistant",
+        "desc": "Deep research with citations"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "id": "models",
+      "value": "10+",
+      "label": "AI Models"
+    },
+    {
+      "id": "users",
+      "value": "50K+",
+      "label": "Users"
+    },
+    {
+      "id": "chats",
+      "value": "1M+",
+      "label": "Chats"
+    }
+  ],
+  "cta": {
+    "headline1": "Ready to enter",
+    "headline2": "the Arena?",
+    "subtext": "Join 50,000+ developers and AI enthusiasts. Start free, no credit card required.",
+    "ctaPrimary": "Start for Free",
+    "ctaSecondary": "Explore Models"
+  }
+}
