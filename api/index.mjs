@@ -1,11 +1,12 @@
-// Vercel Serverless Function entry for `/api` and, through the
-// `/api/(.*) -> /api` rewrite in vercel.json, for every `/api/*` request.
+// Vercel Serverless Function entry for every `/api/*` request.
 //
-// Same handler as `api/[...path].mjs`; this file exists so the API still
-// resolves if the catch-all route is not picked up. Vercel routes `/api/...`
-// to the catch-all first, so this one normally only serves `/api` itself.
+// Used when the Vercel project's Root Directory is the repository root: the app
+// itself lives in `My_AI_Arena/`, and the root `vercel.json` builds it there
+// and serves `My_AI_Arena/dist/client` as the static output.
 //
-// Used when the Vercel project's Root Directory is the repository root.
+// See `My_AI_Arena/api/index.mjs` for how the bundle behaves under Vercel and
+// why the function must stay a single `index` rather than a `[...path]`
+// catch-all.
 import app from '../My_AI_Arena/dist/server.bundle.mjs';
 
 export default app;

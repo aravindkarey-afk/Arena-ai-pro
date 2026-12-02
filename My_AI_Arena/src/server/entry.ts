@@ -403,7 +403,7 @@ app.get("/llms.txt", llmsTxtHandler);
 /**
  * True when this bundle runs inside a Vercel Serverless Function.
  *
- * There the Express app is imported by `api/[...path].mjs` only to serve the
+ * There the Express app is imported by `api/index.mjs` only to serve the
  * `/api` routes registered above. Everything in the `import.meta.env.PROD`
  * block below belongs to a long-running Node server - it reads the SSR template
  * from disk, serves `dist/client`, renders React on the server and calls
