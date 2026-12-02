@@ -228,9 +228,34 @@ npm run build
 
 ### Deploy options:
 
-- **Vercel/Netlify** - Frontend deployment
+- **Vercel** - Static pages + serverless API (see below)
 - **Railway/Render** - Full-stack deployment
 - **Docker** - Containerized deployment
+
+### Deploying to Vercel
+
+`vercel.json` and `api/[...path].mjs` make the project deployable as-is, with no
+dashboard configuration:
+
+- **Build** - `npm ci && npm run build`. The client is written to `dist/client`
+  and the Express app is bundled into `dist/server.bundle.mjs`.
+- **Pages** - `dist/client` is the static output. A rewrite sends every path
+  that is not a file or an `/api/*` route to `index.html`, so React Router
+  handles navigation client-side. There is **no SSR on Vercel**; the Express
+  server still renders on the server everywhere else.
+- **API** - `api/[...path].mjs` is a Serverless Function that hands every
+  `/api/*` request to the bundled Express app. It only serves the API routes:
+  `VERCEL=1` makes `src/server/entry.ts` skip its server boot (SSR template,
+  static files, `app.listen()`).
+
+Set the backend secrets in the Vercel project's Environment Variables - the
+`/setup` page lists them (`SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, …). Without them the pages load
+but sign-in, chat and compare return an error.
+
+If the Vercel project was imported with the repository root as its **Root
+Directory**, the `vercel.json` and `api/[...path].mjs` at the repository root
+are used instead; they build `My_AI_Arena` from there.
 
 ## 🔧 Configuration
 
