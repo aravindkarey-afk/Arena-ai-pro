@@ -412,10 +412,14 @@ app.get("/llms.txt", llmsTxtHandler);
  * client build is served from `dist/client` with an SPA rewrite instead, so
  * pages render client-side.
  *
- * Vercel sets `VERCEL=1` in both the build and the runtime environment. The
- * check is a runtime one, so the build output is the same either way.
+ * Vercel sets `VERCEL=1` in both the build and the runtime environment;
+ * `AWS_LAMBDA_FUNCTION_NAME` is the fallback for the Lambda runtime the
+ * function actually executes on. Both are runtime checks, so the build output
+ * is the same either way.
  */
-const isServerless: boolean = Boolean(process.env.VERCEL);
+const isServerless: boolean = Boolean(
+	process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME,
+);
 
 if (import.meta.env.PROD && !isServerless) {
 	const __dirname = dirname(fileURLToPath(import.meta.url));

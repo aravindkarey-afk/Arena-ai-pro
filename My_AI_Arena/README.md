@@ -244,9 +244,10 @@ dashboard configuration:
   handles navigation client-side. There is **no SSR on Vercel**; the Express
   server still renders on the server everywhere else.
 - **API** - `api/[...path].mjs` is a Serverless Function that hands every
-  `/api/*` request to the bundled Express app. It only serves the API routes:
-  `VERCEL=1` makes `src/server/entry.ts` skip its server boot (SSR template,
-  static files, `app.listen()`).
+  `/api/*` request to the bundled Express app, and `api/index.mjs` is the same
+  handler behind an `/api/(.*) -> /api` rewrite as a fallback. It only serves
+  the API routes: `VERCEL=1` makes `src/server/entry.ts` skip its server boot
+  (SSR template, static files, `app.listen()`).
 
 Set the backend secrets in the Vercel project's Environment Variables - the
 `/setup` page lists them (`SUPABASE_URL`, `SUPABASE_ANON_KEY`,
