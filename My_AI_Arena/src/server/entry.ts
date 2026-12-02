@@ -400,7 +400,28 @@ app.get("/sitemap.xml", (req, res) => {
 
 app.get("/llms.txt", llmsTxtHandler);
 
-if (import.meta.env.PROD) {
+/**
+ * True when this bundle runs inside a Vercel Serverless Function.
+ *
+ * There the Express app is imported by `api/index.mjs` only to serve the
+ * `/api` routes registered above. Everything in the `import.meta.env.PROD`
+ * block below belongs to a long-running Node server - it reads the SSR template
+ * from disk, serves `dist/client`, renders React on the server and calls
+ * `app.listen()` - and none of it can work in a serverless invocation; its
+ * `process.exit()` calls would also tear the function down. On Vercel the
+ * client build is served from `dist/client` with an SPA rewrite instead, so
+ * pages render client-side.
+ *
+ * Vercel sets `VERCEL=1` in both the build and the runtime environment;
+ * `AWS_LAMBDA_FUNCTION_NAME` is the fallback for the Lambda runtime the
+ * function actually executes on. Both are runtime checks, so the build output
+ * is the same either way.
+ */
+const isServerless: boolean = Boolean(
+	process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME,
+);
+
+if (import.meta.env.PROD && !isServerless) {
 	const __dirname = dirname(fileURLToPath(import.meta.url));
 	const clientDir = join(__dirname, "client");
 	const adSenseRuntimeConfig = loadAdSenseRuntimeConfig(__dirname);

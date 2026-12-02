@@ -65,8 +65,8 @@ export default function ChatPage() {
       });
 
       if (!res.ok) {
-        const err = await res.json().catch(() => ({ error: 'Request failed' }));
-        appendToMessage(chatId, msgId, err.error ?? 'Request failed');
+        const err = await res.json().catch(() => null) as { error?: string } | null;
+        appendToMessage(chatId, msgId, err?.error ?? `Server error (HTTP ${res.status}): the API did not return a valid response.`);
         finalizeMessage(chatId, msgId, true);
         return;
       }

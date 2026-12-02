@@ -19,16 +19,28 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   const token = getToken();
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (token) headers['Authorization'] = 'Bearer ' + token;
-  const res = await fetch(BASE + path, {
-    method,
-    headers,
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: 'Request failed' })) as { error: string };
-    throw new Error(err.error ?? 'Request failed');
+  let res: Response;
+  try {
+    res = await fetch(BASE + path, {
+      method,
+      headers,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error('Network error: could not reach the server. Check your connection and try again.');
   }
-  return res.json() as Promise<T>;
+  // A body that is not JSON means the request never reached the API: the host
+  // answered with an HTML error page (404/500), or - when no API is deployed -
+  // with the SPA shell. Name that instead of surfacing a bare "Request failed"
+  // or a raw JSON parse error.
+  const data = await res.json().catch(() => null) as (T & { error?: string }) | null;
+  if (!res.ok) {
+    throw new Error(data?.error ?? `Server error (HTTP ${res.status}): the API did not return a valid response.`);
+  }
+  if (data === null) {
+    throw new Error(`Unexpected response (HTTP ${res.status}): the server returned a web page instead of API data.`);
+  }
+  return data;
 }
 
 export interface UserProfile { id: string; name: string; email: string; role: string; bio?: string; avatar_url?: string; created_at: string; is_banned?: boolean; }

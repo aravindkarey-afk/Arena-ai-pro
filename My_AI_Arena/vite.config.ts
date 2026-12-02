@@ -298,26 +298,28 @@ function ssrDevPlugin(): Plugin {
   };
 }
 
-const allowedHosts: string[] = [];
+const configuredHosts: string[] = [];
 const corsOrigins: string[] = [];
 
 if (process.env.FRONTEND_DOMAIN) {
   const frontendHost = extractHostname(process.env.FRONTEND_DOMAIN);
-  allowedHosts.push(frontendHost);
+  configuredHosts.push(frontendHost);
   corsOrigins.push(`http://${frontendHost}`, `https://${frontendHost}`);
 }
 if (process.env.ALLOWED_ORIGINS) {
   const origins = process.env.ALLOWED_ORIGINS.split(",");
-  allowedHosts.push(...origins.map(extractHostname));
+  configuredHosts.push(...origins.map(extractHostname));
   corsOrigins.push(...origins);
 }
 if (process.env.VITE_PARENT_ORIGIN) {
-  allowedHosts.push(extractHostname(process.env.VITE_PARENT_ORIGIN));
+  configuredHosts.push(extractHostname(process.env.VITE_PARENT_ORIGIN));
   corsOrigins.push(process.env.VITE_PARENT_ORIGIN);
 }
-if (allowedHosts.length === 0) {
-  allowedHosts.push("*");
-}
+// Vite's host check (>= 6.0.9) only treats `true` as "allow any host".
+// A literal "*" inside the array is compared as a hostname, so every request
+// arriving through a proxy/preview domain got a 403 "Blocked request".
+const allowedHosts: string[] | true =
+  configuredHosts.length === 0 ? true : configuredHosts;
 if (corsOrigins.length === 0) {
   corsOrigins.push("*");
 }
